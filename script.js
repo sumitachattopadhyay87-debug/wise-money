@@ -101,3 +101,117 @@ function updateSavingsGoal(balance) {
     document.getElementById("progress-text").textContent =
         Math.floor(percentage) + "% completed";
 }
+
+let transactions = JSON.parse(localStorage.getItem("wiseTransactions")) || [];
+
+const nameInput = document.getElementById("transaction-name");
+const typeInput = document.getElementById("transaction-type");
+const amountInput = document.getElementById("transaction-amount");
+const dateInput = document.getElementById("transaction-date");
+const addButton = document.getElementById("add-transaction");
+const transactionList = document.getElementById("transaction-list");
+
+function saveTransactions() {
+    localStorage.setItem(
+        "wiseTransactions",
+        JSON.stringify(transactions)
+    );
+}
+
+function displayTransactions() {
+    transactionList.innerHTML = "";
+
+    transactions.forEach(function(transaction, index) {
+        const li = document.createElement("li");
+
+        li.textContent =
+            transaction.name + " | " +
+            transaction.type.toUpperCase() + " | ₹" +
+            Number(transaction.amount).toLocaleString("en-IN") +
+            " | " + transaction.date + " ";
+
+        li.style.color =
+            transaction.type === "income" ? "#86efac" : "#fca5a5";
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+
+        deleteButton.addEventListener("click", function() {
+            transactions.splice(index, 1);
+            saveTransactions();
+            displayTransactions();
+        });
+
+        li.appendChild(deleteButton);
+        transactionList.appendChild(li);
+    });
+}
+
+addButton.addEventListener("click", function() {
+    const name = nameInput.value.trim();
+    const type = typeInput.value;
+    const amount = Number(amountInput.value);
+    const date = dateInput.value;
+
+    if (!name || !date || !amountInput.value.trim() ||
+        !Number.isFinite(amount) || amount <= 0) {
+        alert("Please enter valid transaction details.");
+        return;
+    }
+
+    const transaction = {
+        name: name,
+        type: type,
+        amount: amount,
+        date: date
+    };
+
+    transactions.push(transaction);
+
+    saveTransactions();
+    displayTransactions();
+
+    nameInput.value = "";
+    amountInput.value = "";
+    dateInput.value = "";
+
+    alert("Transaction added successfully!");
+});
+
+displayTransactions();
+
+function updateDashboardFromTransactions() {
+    let totalIncome = 0;
+    let totalExpense = 0;
+
+    transactions.forEach(function(transaction) {
+        if (transaction.type === "income") {
+            totalIncome += Number(transaction.amount);
+        } else if (transaction.type === "expense") {
+            totalExpense += Number(transaction.amount);
+        }
+    });
+
+    const balance = totalIncome - totalExpense;
+
+    document.getElementById("total-received").value = totalIncome;
+    document.getElementById("total-spent").value = totalExpense;
+
+    document.getElementById("current-balance").textContent =
+        "₹" + balance.toLocaleString("en-IN");
+
+    if (typeof updateSavingsGoal === "function") {
+        updateSavingsGoal(balance);
+    }
+}
+
+// Update dashboard whenever transactions are displayed
+const originalDisplayTransactions = displayTransactions;
+
+displayTransactions = function() {
+    originalDisplayTransactions();
+    updateDashboardFromTransactions();
+};
+
+// Update dashboard immediately
+updateDashboardFromTransactions();
