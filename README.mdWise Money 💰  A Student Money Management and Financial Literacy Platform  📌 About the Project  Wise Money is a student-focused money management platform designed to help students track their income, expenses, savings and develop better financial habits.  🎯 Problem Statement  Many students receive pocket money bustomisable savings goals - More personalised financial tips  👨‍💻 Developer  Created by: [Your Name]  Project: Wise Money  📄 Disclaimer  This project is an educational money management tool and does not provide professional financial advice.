@@ -1,0 +1,32 @@
+Wise Money 
+
+A Student Money Management and Financial Literacy Platform
+Wise Money is a student-focused money management platform designed to help students track their income, expenses, savings and develop better financial habits.
+
+ Problem Statement
+Many students receive pocket money but do not properly track their spending or understand how to manage their money. Wise Money aims to make financial management simple and accessible.
+
+ Features
+- Money Dashboard: Displays total received, total spent, current balance and monthly budget.
+- Transaction History: Add and view income and expense transactions.
+- Automatic Balance Calculation: Updates the current balance based on transactions.
+- Delete Transactions: Remove transactions from the history.
+- Savings Goal: Track progress towards a savings target.
+- Daily Money Tips: Learn simple financial habits.
+- Responsive Design: Designed for laptop and mobile screens.
+- Local Storage: Saves transaction information in the browser.
+
+Technologies Used
+- HTML5 – Website structure
+- CSS3 – Styling and responsive design
+- JavaScript – Calculations and interactive functionality
+- Browser Local Storage – Saving transaction information
+- GitHub – Source code repository
+- GitHub Pages – Website hosting
+
+
+ Developer
+Created by : Saptak Chattopadhyay
+
+Project: Wise Money
+
